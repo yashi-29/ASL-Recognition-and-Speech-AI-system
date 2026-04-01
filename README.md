@@ -112,7 +112,7 @@ A **real-time AI-powered system** that:
 ### 1️⃣ Clone Repo
 
 ```bash id="cmd1"
-git clone https://github.com/yourusername/asl-translator.git
+git clone https://github.com/yourusername/ASL-Recognition-and-Speech-AI-system.git
 cd asl-translator
 ```
 

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="{{ current_user.language_preference or 'en' }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{{ _('Terms of Service') }} - ASL Smart Learning Platform</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<style>
+    /* TERMS OF SERVICE PAGE (uses same styles as Privacy Policy) */
+.policy-container {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+.policy-container h1 {
+  text-align: center;
+  font-size: 2rem;
+  color: #2c3e50;
+  margin-bottom: 30px;
+}
+
+.policy-section {
+  background: #fff;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.policy-section h3 {
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.policy-section p {
+  color: #555;
+}
+
+</style>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+      <div class="nav-container">
+          <div class="nav-logo">
+              <i class="fas fa-hands"></i>
+              <span>{{ _('ASL Smart Learning') }}</span>
+          </div>
+          <ul class="nav-menu">
+              <li><a href="/" class="tab-button">{{ _('Home') }}</a></li>
+              <li><a href="/learn" class="tab-button">{{ _('Learn') }}</a></li>
+              <li><a href="/practice" class="tab-button">{{ _('Practice') }}</a></li>
+              <li><a href="/translate" class="tab-button">{{ _('Translate') }}</a></li>
+              <li><a href="/dashboard" class="tab-button">{{ _('Dashboard') }}</a></li>
+              <li><a href="/profile" class="tab-button">{{ _('Profile') }}</a></li>
+          </ul>
+          <div class="nav-controls">
+              <button class="theme-toggle" id="themeToggle">
+                  <i class="fas fa-moon"></i>
+              </button>
+              <div class="hamburger" id="hamburger">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+              </div>
+          </div>
+      </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="policy-container">
+    <h1>{{ _('Terms of Service') }}</h1>
+
+
+
+    <section class="policy-section">
+      <h3>1. {{ _('Acceptance of Terms') }}</h3>
+      <p>{{ _('By using SIGNARA, you confirm that you are at least 13 years old and that you agree to these Terms of Service. If you do not agree, you must not use this platform.') }}</p>
+    </section>
+
+    <section class="policy-section">
+      <h3>2. {{ _('Service Description') }}</h3>
+      <p>{{ _('Our platform uses machine learning to detect American Sign Language and translate it into speech and subtitles in real-time. The system is for educational and accessibility purposes only.') }}</p>
+    </section>
+
+    <section class="policy-section">
+      <h3>3. {{ _('User Accounts') }}</h3>
+      <p>{{ _('To access some features, you may be required to register. You are responsible for safeguarding your account credentials and any activity under your account.') }}</p>
+    </section>
+
+    <section class="policy-section">
+      <h3>4. {{ _('User Responsibilities') }}</h3>
+      <p>{{ _('You agree not to misuse our services, including uploading harmful content, attempting unauthorized access, or violating others privacy and rights.') }}</p>
+    </section>
+
+    <section class="policy-section">
+      <h3>5. {{ _('Intellectual Property') }}</h3>
+      <p>{{ _('All content on SIGNARA, including logos, designs, and technology, is protected by copyright laws. Do not use any materials without permission.') }}</p>
+    </section>
+
+    <section class="policy-section">
+      <h3>6. {{ _('Disclaimer of Warranty') }}</h3>
+      <p>{{ _('We provide the service as-is without warranties of any kind. Accuracy of translation may vary depending on environment and gestures.') }}</p>
+    </section>
+
+    <section class="policy-section">
+      <h3>7. {{ _('Termination') }}</h3>
+      <p>{{ _('We reserve the right to suspend or terminate access to the platform for violations of these Terms or for any reason at our sole discretion.') }}</p>
+    </section>
+
+    <section class="policy-section">
+      <h3>8. {{ _('Changes to the Terms') }}</h3>
+      <p>{{ _('We may update these Terms from time to time. Continued use of the service after changes are made implies acceptance of the updated Terms.') }}</p>
+    </section>
+
+    <section class="policy-section">
+      <h3>9. {{ _('Contact') }}</h3>
+      <p>{{ _('If you have questions about these Terms, reach out to us at') }} <a href="mailto:signara@gmail.com">signara@gmail.com</a>.</p>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+      <div class="footer-content">
+          <div class="footer-section">
+              <h4>{{ _('About') }}</h4>
+              <ul>
+                  <li><a href="/about">{{ _('About Us') }}</a></li>
+                  <li><a href="/contact">{{ _('Contact') }}</a></li>
+                  <li><a href="/accessibility">{{ _('Accessibility') }}</a></li>
+              </ul>
+          </div>
+          <div class="footer-section">
+              <h4>{{ _('Legal') }}</h4>
+              <ul>
+                  <li><a href="/privacy">{{ _('Privacy Policy') }}</a></li>
+                  <li><a href="/terms" class="active">{{ _('Terms of Service') }}</a></li>
+              </ul>
+          </div>
+          <div class="footer-section">
+              <h4>{{ _('Connect') }}</h4>
+              <div class="social-links">
+                  <a href="#"><i class="fab fa-facebook"></i></a>
+                  <a href="#"><i class="fab fa-twitter"></i></a>
+                  <a href="#"><i class="fab fa-instagram"></i></a>
+              </div>
+          </div>
+      </div>
+      <div class="footer-bottom">
+          <p>&copy; 2025 {{ _('ASL Smart Learning Platform. All rights reserved.') }}</p>
+      </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

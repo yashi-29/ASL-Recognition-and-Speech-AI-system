@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - ASL Smart Learning</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth-rich.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape1"></div>
+        <div class="shape shape2"></div>
+        <div class="shape shape3"></div>
+    </div>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2 class="auth-title">Join ASL Smart Learning!</h2>
+            <p class="auth-subtitle">Create your account and start learning ASL today</p>
+
+            <!-- Error message section -->
+            {% if error %}
+                <div style="color: red" class="auth-error">
+                    <i class="fas fa-exclamation-circle"></i> {{ error }}
+                </div>
+            {% endif %}
+
+            <form action="/signup" method="POST" class="auth-form">
+                <div class="input-group">
+                    <input type="text" name="name" id="name" placeholder="Full Name" required value="{{ request.form.get('name','') }}">
+                </div>
+                <div class="input-group">
+                    <input type="email" name="email" id="email" placeholder="Email" required value="{{ request.form.get('email','') }}">
+                </div>
+                <div class="input-group">
+                    <input type="password" name="password" id="password" placeholder="Password" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" name="confirm_password" id="confirm_password" placeholder="Confirm Password" required>
+                </div>
+                <button type="submit" class="auth-btn">
+                    <i class="fas fa-user-plus"></i> Sign Up
+                </button>
+            </form>
+            <p class="auth-footer">
+                Already have an account? <a href="/signin">Sign In</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

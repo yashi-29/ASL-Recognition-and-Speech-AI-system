@@ -1,0 +1,149 @@
+/* Global Styles */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    position: relative;
+}
+
+/* Floating background shapes */
+.background-shapes .shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: float 6s ease-in-out infinite alternate;
+}
+
+.shape1 {
+    width: 200px;
+    height: 200px;
+    background: #ff4d6d;
+    top: -50px;
+    left: -50px;
+}
+
+.shape2 {
+    width: 300px;
+    height: 300px;
+    background: #42e695;
+    bottom: -100px;
+    right: -100px;
+}
+
+.shape3 {
+    width: 150px;
+    height: 150px;
+    background: #ffcd3c;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+@keyframes float {
+    0% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-20px) translateX(20px); }
+    100% { transform: translateY(0px) translateX(0px); }
+}
+
+/* Card */
+.auth-container {
+    z-index: 1;
+    width: 100%;
+    max-width: 400px;
+}
+
+.auth-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 40px 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    transition: transform 0.4s;
+}
+
+.auth-card:hover {
+    transform: translateY(-10px);
+}
+
+.auth-title {
+    font-size: 30px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.auth-subtitle {
+    font-size: 16px;
+    color: #f0f0f0;
+    margin-bottom: 30px;
+}
+
+/* Form */
+.auth-form .input-group {
+    margin-bottom: 20px;
+}
+
+.auth-form input {
+    width: 80%;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.25);
+    color: #fff;
+    transition: background 0.3s, box-shadow 0.3s;
+}
+
+.auth-form input::placeholder {
+    color: #f0f0f0;
+}
+
+.auth-form input:focus {
+    background: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 0 10px rgba(255,255,255,0.4);
+}
+
+/* Button */
+.auth-btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ff4d6d, #6a11cb);
+    color: #fff;
+    transition: background 0.4s, transform 0.3s;
+}
+
+.auth-btn i {
+    margin-right: 8px;
+}
+
+.auth-btn:hover {
+    background: linear-gradient(135deg, #6a11cb, #ff4d6d);
+    transform: scale(1.05);
+}
+
+/* Footer link */
+.auth-footer {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #f0f0f0;
+}
+
+.auth-footer a {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: underline;
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="{{ current_user.language_preference or 'en' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ _('ASL Smart Learning Platform - Home') }}</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-hands"></i>
+                <span>{{ _('ASL Smart Learning') }}</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/" class="tab-button active">{{ _('Home') }}</a></li>
+                <li><a href="/learn" class="tab-button">{{ _('Learn') }}</a></li>
+                <li><a href="/practice" class="tab-button">{{ _('Practice') }}</a></li>
+                <li><a href="/translate" class="tab-button">{{ _('Translate') }}</a></li>
+                <li><a href="/dashboard" class="tab-button">{{ _('Dashboard') }}</a></li>
+                <li><a href="/profile" class="tab-button">{{ _('Profile') }}</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">{{ _('Learn and Translate ASL in Real Time') }}</h1>
+                <p class="hero-subtitle">{{ _('Master American Sign Language with our interactive platform powered by AI technology') }}</p>
+                <button class="cta-button" onclick="window.location.href='/learn'">
+                    <i class="fas fa-play"></i>
+                    {{ _('Start Learning') }}
+                </button>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-card">
+                    <i class="fas fa-hand-paper"></i>
+                    <span>{{ _('Interactive Learning') }}</span>
+                </div>
+                <div class="floating-card">
+                    <i class="fas fa-video"></i>
+                    <span>{{ _('Real-time Translation') }}</span>
+                </div>
+                <div class="floating-card">
+                    <i class="fas fa-trophy"></i>
+                    <span>{{ _('Gamified Progress') }}</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="explainer">
+            <div class="container">
+                <h2>{{ _('How It Works') }}</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>{{ _('Learn') }}</h3>
+                        <p>{{ _('Start with basic ASL alphabet, numbers, and common words through interactive lessons') }}</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <h3>{{ _('Practice') }}</h3>
+                        <p>{{ _('Test your skills with our AI-powered practice sessions and get instant feedback') }}</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <h3>{{ _('Translate') }}</h3>
+                        <p>{{ _('Use your webcam to translate ASL gestures to English text and speech in real-time') }}</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>{{ _('About') }}</h4>
+                <ul>
+                    <li><a href="/about">{{ _('About Us') }}</a></li>
+                    <li><a href="/contact">{{ _('Contact') }}</a></li>
+                    <li><a href="/accessibility">{{ _('Accessibility') }}</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>{{ _('Legal') }}</h4>
+                <ul>
+                    <li><a href="/privacy">{{ _('Privacy Policy') }}</a></li>
+                    <li><a href="/terms">{{ _('Terms of Service') }}</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>{{ _('Connect') }}</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 {{ _('ASL Smart Learning Platform. All rights reserved.') }}</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

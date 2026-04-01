@@ -1,0 +1,399 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="{{ current_user.language_preference or 'en' }}">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+<!--    <title>{{ _('ASL Translator') }} - {{ _('ASL Smart Learning Platform') }}</title>-->
+<!--    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">-->
+<!--    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">-->
+<!--</head>-->
+<!--<body>-->
+<!--<nav class="navbar">-->
+<!--    <div class="nav-container">-->
+<!--        <div class="nav-logo">-->
+<!--            <i class="fas fa-hands"></i>-->
+<!--            <span>{{ _('ASL Smart Learning') }}</span>-->
+<!--        </div>-->
+<!--        <ul class="nav-menu">-->
+<!--            <li><a href="/" class="tab-button">{{ _('Home') }}</a></li>-->
+<!--            <li><a href="/learn" class="tab-button">{{ _('Learn') }}</a></li>-->
+<!--            <li><a href="/practice" class="tab-button">{{ _('Practice') }}</a></li>-->
+<!--            <li><a href="/translate" class="tab-button active">{{ _('Translate') }}</a></li>-->
+<!--            <li><a href="/dashboard" class="tab-button">{{ _('Dashboard') }}</a></li>-->
+<!--            <li><a href="/profile" class="tab-button">{{ _('Profile') }}</a></li>-->
+<!--        </ul>-->
+<!--        <div class="nav-controls">-->
+<!--            <button class="theme-toggle" id="themeToggle">-->
+<!--                <i class="fas fa-moon"></i>-->
+<!--            </button>-->
+<!--            <div class="hamburger" id="hamburger">-->
+<!--                <span></span><span></span><span></span>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</nav>-->
+
+<!--<main class="translate-main">-->
+<!--    <div class="container">-->
+<!--        <h1>{{ _('Real-Time ASL Translator') }}</h1>-->
+<!--        <p class="page-subtitle">{{ _('Sign in front of your camera and see the translation instantly') }}</p>-->
+
+<!--        <div class="translator-container">-->
+<!--            <div class="video-panel">-->
+<!--                <div class="video-header">-->
+<!--                    <h3><i class="fas fa-video"></i> {{ _('Camera Feed') }}</h3>-->
+<!--                    <div class="video-controls">-->
+<!--                        <button class="btn-secondary" id="startCamera">-->
+<!--                            <i class="fas fa-play"></i> {{ _('Start Camera') }}-->
+<!--                        </button>-->
+<!--                        <button class="btn-secondary" id="stopCamera" style="display: none;">-->
+<!--                            <i class="fas fa-stop"></i> {{ _('Stop Camera') }}-->
+<!--                        </button>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="video-container">-->
+<!--                    <img id="videoFrame" src="{{ url_for('video_feed') }}" width="720" height="480" />-->
+<!--                    <div id="currentWordOverlay"-->
+<!--                         style="position:absolute; bottom:10px; width:100%; text-align:center; font-size:32px; color:red; font-weight:bold;">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+
+<!--            <div class="translation-panel">-->
+<!--                <div class="translation-header">-->
+<!--                    <h3><i class="fas fa-language"></i> {{ _('Translation') }}</h3>-->
+<!--                    <button class="btn-secondary" id="clearTranslation">-->
+<!--                        <i class="fas fa-trash"></i> {{ _('Clear') }}-->
+<!--                    </button>-->
+<!--                </div>-->
+<!--                <div class="translation-content">-->
+<!--                    <div class="translated-text" id="translatedText">-->
+<!--                        <p class="placeholder-text">{{ _('Start signing to see translation here...') }}</p>-->
+<!--                    </div>-->
+<!--                    <div class="translation-controls">-->
+<!--                        <button class="btn-primary" id="toggleVoice">-->
+<!--                            <i class="fas fa-volume-up"></i> {{ _('Voice On') }}-->
+<!--                        </button>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</main>-->
+
+<!--<footer class="footer">-->
+<!--    <div class="footer-content">-->
+<!--        <div class="footer-section">-->
+<!--            <h4>{{ _('About') }}</h4>-->
+<!--            <ul>-->
+<!--                <li><a href="/about">{{ _('About Us') }}</a></li>-->
+<!--                <li><a href="/contact">{{ _('Contact') }}</a></li>-->
+<!--                <li><a href="/accessibility">{{ _('Accessibility') }}</a></li>-->
+<!--            </ul>-->
+<!--        </div>-->
+<!--        <div class="footer-section">-->
+<!--            <h4>{{ _('Legal') }}</h4>-->
+<!--            <ul>-->
+<!--                <li><a href="/privacy">{{ _('Privacy Policy') }}</a></li>-->
+<!--                <li><a href="/terms">{{ _('Terms of Service') }}</a></li>-->
+<!--            </ul>-->
+<!--        </div>-->
+<!--        <div class="footer-section">-->
+<!--            <h4>{{ _('Connect') }}</h4>-->
+<!--            <div class="social-links">-->
+<!--                <a href="#"><i class="fab fa-facebook"></i></a>-->
+<!--                <a href="#"><i class="fab fa-twitter"></i></a>-->
+<!--                <a href="#"><i class="fab fa-instagram"></i></a>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--    <div class="footer-bottom">-->
+<!--        <p>&copy; 2025 {{ _('ASL Smart Learning Platform. All rights reserved.') }}</p>-->
+<!--    </div>-->
+<!--</footer>-->
+
+<!--<script>-->
+<!--let cameraOn = false;-->
+<!--let voiceOn = true;-->
+
+<!--const videoFrame = document.getElementById("videoFrame");-->
+<!--const currentWordOverlay = document.getElementById("currentWordOverlay");-->
+<!--const startBtn = document.getElementById("startCamera");-->
+<!--const stopBtn = document.getElementById("stopCamera");-->
+<!--const translatedTextDiv = document.getElementById("translatedText");-->
+<!--const clearBtn = document.getElementById("clearTranslation");-->
+<!--const toggleVoiceBtn = document.getElementById("toggleVoice");-->
+
+<!--// -&#45;&#45; Start Camera -&#45;&#45;-->
+<!--startBtn.addEventListener("click", () => {-->
+<!--    fetch("/toggle_camera", {method: "POST"})-->
+<!--        .then(res => res.json())-->
+<!--        .then(data => {-->
+<!--            cameraOn = data.camera_enabled;-->
+<!--            startBtn.style.display = "none";-->
+<!--            stopBtn.style.display = "inline-block";-->
+<!--        });-->
+<!--});-->
+
+<!--// -&#45;&#45; Stop Camera -&#45;&#45;-->
+<!--stopBtn.addEventListener("click", () => {-->
+<!--    fetch("/toggle_camera", {method: "POST"})-->
+<!--        .then(res => res.json())-->
+<!--        .then(data => {-->
+<!--            cameraOn = data.camera_enabled;-->
+<!--            startBtn.style.display = "inline-block";-->
+<!--            stopBtn.style.display = "none";-->
+<!--            currentWordOverlay.innerText = "";-->
+<!--        });-->
+<!--});-->
+
+<!--// -&#45;&#45; Clear Translation -&#45;&#45;-->
+<!--clearBtn.addEventListener("click", () => {-->
+<!--    fetch("/clear_translation", {method: "POST"})-->
+<!--        .then(res => res.json())-->
+<!--        .then(data => {-->
+<!--            translatedTextDiv.innerHTML = `<p class="placeholder-text">{{ _('Start signing to see translation here...') }}</p>`;-->
+<!--            currentWordOverlay.innerText = "";-->
+<!--        });-->
+<!--});-->
+
+<!--// -&#45;&#45; Voice Toggle -&#45;&#45;-->
+<!--toggleVoiceBtn.addEventListener("click", () => {-->
+<!--    fetch("/toggle_voice", {method: "POST"})-->
+<!--        .then(res => res.json())-->
+<!--        .then(data => {-->
+<!--            voiceOn = data.voice_enabled;-->
+<!--            toggleVoiceBtn.innerHTML = voiceOn-->
+<!--                ? '<i class="fas fa-volume-up"></i> {{ _("Voice On") }}'-->
+<!--                : '<i class="fas fa-volume-mute"></i> {{ _("Voice Off") }}';-->
+<!--        });-->
+<!--});-->
+
+<!--// -&#45;&#45; Polling for words every 500ms -&#45;&#45;-->
+<!--setInterval(() => {-->
+<!--    if(cameraOn){-->
+<!--        fetch("/get_word")-->
+<!--            .then(res => res.json())-->
+<!--            .then(data => {-->
+<!--                currentWordOverlay.innerText = data.last_word || "";-->
+<!--                let sentenceText = data.sentence || "";-->
+<!--                translatedTextDiv.innerHTML = sentenceText-->
+<!--                    ? `<p>${sentenceText}</p>`-->
+<!--                    : `<p class="placeholder-text">{{ _('Start signing to see translation here...') }}</p>`;-->
+<!--            });-->
+<!--    }-->
+<!--}, 500)-->
+<!--src="{{ url_for('static', filename='js/main.js') }}"-->
+
+<!--</script>-->
+<!--<script src="{{ url_for('static', filename='js/main.js') }}"></script>-->
+<!--</body>-->
+<!--</html>-->
+<!DOCTYPE html>
+<html lang="{{ current_user.language_preference or 'en' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ _('ASL Translator') }} - {{ _('ASL Smart Learning Platform') }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-logo">
+            <i class="fas fa-hands"></i>
+            <span>{{ _('ASL Smart Learning') }}</span>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="/" class="tab-button">{{ _('Home') }}</a></li>
+            <li><a href="/learn" class="tab-button">{{ _('Learn') }}</a></li>
+            <li><a href="/practice" class="tab-button">{{ _('Practice') }}</a></li>
+            <li><a href="/translate" class="tab-button active">{{ _('Translate') }}</a></li>
+            <li><a href="/dashboard" class="tab-button">{{ _('Dashboard') }}</a></li>
+            <li><a href="/profile" class="tab-button">{{ _('Profile') }}</a></li>
+        </ul>
+        <div class="nav-controls">
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main class="translate-main">
+    <div class="container">
+        <h1>{{ _('Real-Time ASL Translator') }}</h1>
+        <p class="page-subtitle">{{ _('Sign in front of your camera and see the translation instantly') }}</p>
+
+        <div class="translator-container">
+            <div class="video-panel">
+                <div class="video-header">
+                    <h3><i class="fas fa-video"></i> {{ _('Camera Feed') }}</h3>
+                    <div class="video-controls">
+                        <button class="btn-secondary" id="startCamera">
+                            <i class="fas fa-play"></i> {{ _('Start Camera') }}
+                        </button>
+                        <button class="btn-secondary" id="stopCamera" style="display: none;">
+                            <i class="fas fa-stop"></i> {{ _('Stop Camera') }}
+                        </button>
+                    </div>
+                </div>
+                <div class="video-container">
+                    <img id="videoFrame" src="{{ url_for('video_feed') }}" width="720" height="480" />
+                    <div id="currentWordOverlay"
+                         style="position:absolute; bottom:10px; width:100%; text-align:center; font-size:32px; color:red; font-weight:bold;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="translation-panel">
+                <div class="translation-header">
+                    <h3><i class="fas fa-language"></i> {{ _('Translation') }}</h3>
+                    <button class="btn-secondary" id="clearTranslation">
+                        <i class="fas fa-trash"></i> {{ _('Clear') }}
+                    </button>
+                </div>
+                <div class="translation-content">
+                    <div class="translated-text" id="translatedText">
+                        <p class="placeholder-text">{{ _('Start signing to see translation here...') }}</p>
+                    </div>
+                    <div class="translation-controls">
+                        <button class="btn-primary" id="toggleVoice">
+                            <i class="fas fa-volume-up"></i> {{ _('Voice On') }}
+                        </button>
+                        <!-- ✅ New Replay Button -->
+                        <button class="btn-primary" id="replayText">
+                            <i class="fas fa-play-circle"></i> {{ _('Replay') }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>{{ _('About') }}</h4>
+            <ul>
+                <li><a href="/about">{{ _('About Us') }}</a></li>
+                <li><a href="/contact">{{ _('Contact') }}</a></li>
+                <li><a href="/accessibility">{{ _('Accessibility') }}</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>{{ _('Legal') }}</h4>
+            <ul>
+                <li><a href="/privacy">{{ _('Privacy Policy') }}</a></li>
+                <li><a href="/terms">{{ _('Terms of Service') }}</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>{{ _('Connect') }}</h4>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 {{ _('ASL Smart Learning Platform. All rights reserved.') }}</p>
+    </div>
+</footer>
+
+<script>
+let cameraOn = false;
+let voiceOn = true;
+
+const videoFrame = document.getElementById("videoFrame");
+const currentWordOverlay = document.getElementById("currentWordOverlay");
+const startBtn = document.getElementById("startCamera");
+const stopBtn = document.getElementById("stopCamera");
+const translatedTextDiv = document.getElementById("translatedText");
+const clearBtn = document.getElementById("clearTranslation");
+const toggleVoiceBtn = document.getElementById("toggleVoice");
+// ✅ Replay Button
+const replayBtn = document.getElementById("replayText");
+
+// --- Start Camera ---
+startBtn.addEventListener("click", () => {
+    fetch("/toggle_camera", {method: "POST"})
+        .then(res => res.json())
+        .then(data => {
+            cameraOn = data.camera_enabled;
+            startBtn.style.display = "none";
+            stopBtn.style.display = "inline-block";
+        });
+});
+
+// --- Stop Camera ---
+stopBtn.addEventListener("click", () => {
+    fetch("/toggle_camera", {method: "POST"})
+        .then(res => res.json())
+        .then(data => {
+            cameraOn = data.camera_enabled;
+            startBtn.style.display = "inline-block";
+            stopBtn.style.display = "none";
+            currentWordOverlay.innerText = "";
+        });
+});
+
+// --- Clear Translation ---
+clearBtn.addEventListener("click", () => {
+    fetch("/clear_translation", {method: "POST"})
+        .then(res => res.json())
+        .then(data => {
+            translatedTextDiv.innerHTML = `<p class="placeholder-text">{{ _('Start signing to see translation here...') }}</p>`;
+            currentWordOverlay.innerText = "";
+        });
+});
+
+// --- Voice Toggle ---
+toggleVoiceBtn.addEventListener("click", () => {
+    fetch("/toggle_voice", {method: "POST"})
+        .then(res => res.json())
+        .then(data => {
+            voiceOn = data.voice_enabled;
+            toggleVoiceBtn.innerHTML = voiceOn
+                ? '<i class="fas fa-volume-up"></i> {{ _("Voice On") }}'
+                : '<i class="fas fa-volume-mute"></i> {{ _("Voice Off") }}';
+        });
+});
+
+// --- ✅ Replay Button Click ---
+replayBtn.addEventListener("click", () => {
+    let text = translatedTextDiv.innerText; // keep spaces as-is
+    if (!text || text.includes("Start signing")) {
+        alert("No translated text available to replay.");
+        return;
+    }
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 1;
+    utterance.pitch = 1;
+    speechSynthesis.speak(utterance);
+});
+
+// --- Polling for words every 500ms ---
+setInterval(() => {
+    if(cameraOn){
+        fetch("/get_word")
+            .then(res => res.json())
+            .then(data => {
+                currentWordOverlay.innerText = data.last_word || "";
+                let sentenceText = data.sentence || "";
+                translatedTextDiv.innerHTML = sentenceText
+                    ? `<p>${sentenceText}</p>`
+                    : `<p class="placeholder-text">{{ _('Start signing to see translation here...') }}</p>`;
+            });
+    }
+}, 500)
+</script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

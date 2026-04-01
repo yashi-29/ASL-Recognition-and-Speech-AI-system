@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="{{ current_user.language_preference or 'en' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ _('Learn ASL') }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    /* Modal styles */
+    #videoModal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      flex-direction: column;
+    }
+
+    #videoModal iframe {
+      max-width: 90%;
+      max-height: 80%;
+      border: none;
+      border-radius: 8px;
+    }
+
+    #videoModal .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 2rem;
+      color: #fff;
+      cursor: pointer;
+      z-index: 1010;
+    }
+
+    /* Locked lesson overlay */
+    .lesson-card.locked {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+    .lesson-lock {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 1.5rem;
+      color: #ff0000;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <i class="fas fa-hands"></i>
+        <span>{{ _('ASL Smart Learning') }}</span>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="/" class="tab-button">{{ _('Home') }}</a></li>
+        <li><a href="/learn" class="tab-button active">{{ _('Learn') }}</a></li>
+        <li><a href="/practice" class="tab-button">{{ _('Practice') }}</a></li>
+        <li><a href="/translate" class="tab-button">{{ _('Translate') }}</a></li>
+        <li><a href="/dashboard" class="tab-button">{{ _('Dashboard') }}</a></li>
+        <li><a href="/profile" class="tab-button">{{ _('Profile') }}</a></li>
+      </ul>
+      <div class="nav-controls">
+        <button class="theme-toggle" id="themeToggle">
+          <i class="fas fa-moon"></i>
+        </button>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <main class="learn-main">
+    <div class="container">
+      <h1>{{ _('Learn ASL') }}</h1>
+      <p class="page-subtitle">{{ _('Master American Sign Language step by step') }}</p>
+
+      <div class="learning-categories">
+        <div class="category-tabs">
+          <button class="tab-button active" data-category="alphabet">{{ _('Alphabet') }}</button>
+          <button class="tab-button" data-category="numbers">{{ _('Numbers') }}</button>
+        </div>
+
+        <div class="category-content">
+          <!-- Alphabet -->
+          <div class="tab-content active" id="alphabet">
+            <div class="lessons-grid">
+              {% set letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' %}
+              {% for i in range(letters|length) %}
+                {% set letter = letters[i] %}
+                {% set progress = progress_dict.get(('alphabet', letter), 0) %}
+                {% if i == 0 %}
+                  {% set unlocked = True %}
+                {% else %}
+                  {% set prev_letter = letters[i-1] %}
+                  {% set prev_progress = progress_dict.get(('alphabet', prev_letter), 0) %}
+                  {% set unlocked = prev_progress == 100 %}
+                {% endif %}
+                <div class="lesson-card {% if not unlocked %}locked{% endif %}" data-lesson="{{ letter }}" data-type="alphabet">
+                  <div class="lesson-image">
+                    <img src="{{ url_for('static', filename='imgs/alphabets/' + letter + '.png') }}" onerror="this.src='{{ url_for('static', filename='favicon.ico') }}'" 
+                    alt="ASL {{ letter }}">
+                  </div>
+                  <div class="lesson-info">
+                    <h3>{{ _('Letter') }} {{ letter }}</h3>
+                    <div class="lesson-progress">
+                      <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ progress }}%"></div>
+                      </div>
+                      <span class="progress-text">
+                        {{ _('Completed') if progress==100 else progress ~ '%' if progress>0 else _('Start') }}
+                      </span>
+                    </div>
+                  </div>
+                  {% if not unlocked %}
+                    <div class="lesson-lock"><i class="fas fa-lock"></i></div>
+                  {% elif progress==100 %}
+                    <div class="lesson-badge"><i class="fas fa-check"></i></div>
+                  {% endif %}
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <!-- Numbers -->
+          <div class="tab-content" id="numbers">
+            <div class="lessons-grid">
+              {% set progress = progress_dict.get(('numbers','1-10'),0) %}
+              <div class="lesson-card" data-lesson="1-10" data-type="numbers">
+                <div class="lesson-image">
+                  <img src="{{ url_for('static', filename='imgs/numbers/1.png') }}" alt="Numbers">
+                </div>
+                <div class="lesson-info">
+                  <h3>{{ _('Numbers 1-10') }}</h3>
+                  <div class="lesson-progress">
+                    <div class="progress-bar">
+                      <div class="progress-fill" style="width: {{ progress }}%"></div>
+                    </div>
+                    <span class="progress-text">
+                      {{ _('Completed') if progress==100 else progress ~ '%' if progress>0 else _('Start') }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Video modal -->
+  <div id="videoModal"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>{{ _('About') }}</h4>
+        <ul>
+          <li><a href="/about">{{ _('About Us') }}</a></li>
+          <li><a href="/contact">{{ _('Contact') }}</a></li>
+          <li><a href="/accessibility">{{ _('Accessibility') }}</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>{{ _('Legal') }}</h4>
+        <ul>
+          <li><a href="/privacy">{{ _('Privacy Policy') }}</a></li>
+          <li><a href="/terms">{{ _('Terms of Service') }}</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>{{ _('Connect') }}</h4>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 {{ _('ASL Smart Learning Platform. All rights reserved.') }}</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Tabs switching
+    document.querySelectorAll('.category-tabs .tab-button').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        document.querySelectorAll('.category-tabs .tab-button').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.category-content .tab-content').forEach(tc=>tc.classList.remove('active'));
+        document.getElementById(btn.dataset.category).classList.add('active');
+      });
+    });
+
+    // Map letters/numbers to YouTube IDs
+    const lessonVideoMap = {
+      'A':'dPyokJZHosw','B':'Fw22ZQQv1WA','C':'NzJq5sYuGec','D':'R9n-vNwMepA',
+      'E':'7GLjvspha-Y','F':'A6nOZR22tcc','G':'F87ZjD5Eyas','H':'S6l1BXZiRs4',
+      'I':'9km7guqYG9g','J':'l1eLBHzHOEk','K':'Tzz3tHQliPk','L':'m-RLSy18ZaM',
+      'M':'jU6wnFyXBhY','N':'1eE8q82Vy_A','O':'zGwWdFu-acU','P':'wZA0FawsjpI',
+      'Q':'tChWmDj_SPs','R':'Q1W1Iu28gds','S':'bcPvHMZ2sCQ','T':'4Y05SJwiR6c',
+      'U':'45dSlqygD7s','V':'c_m79oZh0Uw','W':'UqpXcTYotwM','X':'1gSia79fkFU',
+      'Y':'_B0wITiwjog','Z':'_OrS9LEWdKU','1-10':'Apqckog5JTI'
+    };
+
+    // Open video modal
+    function openVideoModal(youtubeId){
+      const videoModal = document.getElementById('videoModal');
+      videoModal.innerHTML = `
+        <span class="close-btn">&times;</span>
+        <iframe width="800" height="450"
+          src="https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=1"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen></iframe>`;
+      videoModal.style.display='flex';
+      videoModal.style.flexDirection='column';
+      videoModal.style.justifyContent='center';
+      videoModal.style.alignItems='center';
+
+      videoModal.querySelector('.close-btn').addEventListener('click',()=>{
+        videoModal.style.display='none';
+        videoModal.innerHTML='';
+      });
+    }
+
+    // Handle lesson clicks
+    document.querySelectorAll('.lesson-card').forEach(card=>{
+      card.addEventListener('click', ()=>{
+        if(card.classList.contains('locked')){
+          alert("{{ _('Complete the previous lesson to unlock this one.') }}");
+          return;
+        }
+        const lessonName = card.dataset.lesson;
+        const lessonType = card.dataset.type;
+        const youtubeId = lessonVideoMap[lessonName];
+        openVideoModal(youtubeId);
+
+        // Update progress
+        fetch('/update_progress',{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({lesson_type: lessonType, lesson_name: lessonName, progress:100})
+        }).then(res=>res.json()).then(data=>{
+          if(data.status==='success'){
+            const progressFill = card.querySelector('.progress-fill');
+            const progressText = card.querySelector('.progress-text');
+            if(progressFill) progressFill.style.width='100%';
+            if(progressText) progressText.innerText='{{ _("Completed") }}';
+            card.classList.remove('locked');
+            if(!card.querySelector('.lesson-badge')){
+              card.insertAdjacentHTML('beforeend','<div class="lesson-badge"><i class="fas fa-check"></i></div>');
+            }
+            // Unlock next card automatically
+            const allCards = Array.from(document.querySelectorAll('.lesson-card[data-type="alphabet"]'));
+            const index = allCards.indexOf(card);
+            if(index>=0 && index<allCards.length-1){
+              const nextCard = allCards[index+1];
+              nextCard.classList.remove('locked');
+              nextCard.querySelector('.lesson-lock')?.remove();
+            }
+          }
+        });
+      });
+    });
+  </script>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

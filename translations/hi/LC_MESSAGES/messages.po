@@ -1,0 +1,507 @@
+# Hindi translations for PROJECT.
+# Copyright (C) 2025 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2025-09-20 16:35+0530\n"
+"PO-Revision-Date: 2025-09-20 16:36+0530\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: hi\n" "Language-Team: hi <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n" "MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+#: templates/dashboard.html:6
+msgid "Learn and Translate ASL in Real Time"
+msgstr "रीयल टाइम में ASL सीखें और अनुवाद करें"
+
+msgid "Dashboard - ASL Smart Learning Platform"
+msgstr "डैशबोर्ड - ASL स्मार्ट लर्निंग प्लेटफ़ॉर्म"
+
+#: templates/dashboard.html:16 templates/index.html:15 templates/learn.html:18
+#: templates/practice.html:15 templates/translate.html:15
+msgid "ASL Smart Learning"
+msgstr "ASL स्मार्ट लर्निंग"
+
+#: templates/dashboard.html:19 templates/index.html:18 templates/learn.html:21
+#: templates/practice.html:18 templates/translate.html:18
+msgid "Home"
+msgstr "होम"
+
+#: templates/dashboard.html:20 templates/index.html:19 templates/index.html:72
+#: templates/learn.html:22 templates/practice.html:19
+#: templates/translate.html:19
+msgid "Learn"
+msgstr "सीखें"
+
+#: templates/dashboard.html:21 templates/index.html:20 templates/index.html:79
+#: templates/learn.html:23 templates/practice.html:20
+#: templates/translate.html:20
+msgid "Practice"
+msgstr "अभ्यास"
+
+#: templates/dashboard.html:22 templates/index.html:21 templates/index.html:86
+#: templates/learn.html:24 templates/practice.html:21
+#: templates/translate.html:21
+msgid "Translate"
+msgstr "अनुवाद"
+
+#: templates/dashboard.html:23 templates/index.html:22 templates/learn.html:25
+#: templates/practice.html:22 templates/translate.html:22
+msgid "Dashboard"
+msgstr "डैशबोर्ड"
+
+#: templates/dashboard.html:24 templates/index.html:23 templates/learn.html:26
+#: templates/practice.html:23 templates/translate.html:23
+msgid "Profile"
+msgstr "प्रोफ़ाइल"
+
+#: templates/dashboard.html:42
+msgid "Your Learning Dashboard"
+msgstr "आपका लर्निंग डैशबोर्ड"
+
+#: templates/dashboard.html:43
+msgid "Track your ASL learning progress"
+msgstr "अपने ASL सीखने की प्रगति को ट्रैक करें"
+
+#: templates/dashboard.html:51 templates/dashboard.html:200
+msgid "Lessons Completed"
+msgstr "पूरा किए गए पाठ"
+
+#: templates/dashboard.html:53
+msgid "+3 this week"
+msgstr "+3 इस सप्ताह"
+
+#: templates/dashboard.html:59
+msgid "Current Streak"
+msgstr "वर्तमान स्ट्रीक"
+
+#: templates/dashboard.html:61
+msgid "days"
+msgstr "दिन"
+
+#: templates/dashboard.html:67
+msgid "Total Points"
+msgstr "कुल अंक"
+
+#: templates/dashboard.html:69
+msgid "+180 this week"
+msgstr "+180 इस सप्ताह"
+
+#: templates/dashboard.html:75
+msgid "Accuracy Rate"
+msgstr "सटीकता दर"
+
+#: templates/dashboard.html:77
+#, python-format
+msgid "+5%% improvement"
+msgstr "+5%% सुधार"
+
+#: templates/dashboard.html:87
+msgid "Weekly Progress"
+msgstr "साप्ताहिक प्रगति"
+
+#: templates/dashboard.html:89
+msgid "7 Days"
+msgstr "7 दिन"
+
+#: templates/dashboard.html:90
+msgid "30 Days"
+msgstr "30 दिन"
+
+#: templates/dashboard.html:100
+msgid "Learning Categories"
+msgstr "सीखने की श्रेणियाँ"
+
+#: templates/dashboard.html:110
+msgid "Current Goals"
+msgstr "वर्तमान लक्ष्य"
+
+#: templates/dashboard.html:125
+msgid "Recent Achievements"
+msgstr "हाल की उपलब्धियां"
+
+#: templates/dashboard.html:144
+msgid "Recent Activity"
+msgstr "हाल की गतिविधियाँ"
+
+#: templates/dashboard.html:150
+msgid "Completed lesson:"
+msgstr "पूर्ण किया गया पाठ:"
+
+#: templates/dashboard.html:164 templates/index.html:97
+#: templates/learn.html:132 templates/practice.html:143
+#: templates/translate.html:87
+msgid "About"
+msgstr "के बारे में"
+
+#: templates/dashboard.html:166 templates/index.html:99
+#: templates/learn.html:134 templates/practice.html:145
+#: templates/translate.html:89
+msgid "About Us"
+msgstr "हमारे बारे में"
+
+#: templates/dashboard.html:167 templates/index.html:100
+#: templates/learn.html:135 templates/practice.html:146
+#: templates/translate.html:90
+msgid "Contact"
+msgstr "संपर्क करें"
+
+#: templates/dashboard.html:168 templates/index.html:101
+#: templates/learn.html:136 templates/practice.html:147
+#: templates/translate.html:91
+msgid "Accessibility"
+msgstr "सुगमता"
+
+#: templates/dashboard.html:172 templates/index.html:105
+#: templates/learn.html:140 templates/practice.html:151
+#: templates/translate.html:95
+msgid "Legal"
+msgstr "कानूनी"
+
+#: templates/dashboard.html:174 templates/index.html:107
+#: templates/learn.html:142 templates/practice.html:153
+#: templates/translate.html:97
+msgid "Privacy Policy"
+msgstr "गोपनीयता नीति"
+
+#: templates/dashboard.html:175 templates/index.html:108
+#: templates/learn.html:143 templates/practice.html:154
+#: templates/translate.html:98
+msgid "Terms of Service"
+msgstr "सेवा की शर्तें"
+
+#: templates/dashboard.html:179 templates/index.html:112
+#: templates/learn.html:147 templates/practice.html:158
+#: templates/translate.html:102
+msgid "Connect"
+msgstr "जुड़ें"
+
+#: templates/dashboard.html:188 templates/index.html:121
+#: templates/learn.html:156 templates/practice.html:167
+#: templates/translate.html:111
+msgid "ASL Smart Learning Platform. All rights reserved."
+msgstr "ASL स्मार्ट लर्निंग प्लेटफ़ॉर्म। सर्वाधिकार सुरक्षित।"
+
+#: templates/dashboard.html:218
+#, python-format
+msgid "Category Completion %%"
+msgstr "श्रेणी पूर्णता %%"
+
+#: templates/index.html:6
+msgid "ASL Smart Learning Platform - Home"
+msgstr "ASL स्मार्ट लर्निंग प्लेटफ़ॉर्म - होम"
+
+#: templates/index.html:41
+msgid "Learn and Translate ASL in Real Time"
+msgstr "रीयल टाइम में ASL सीखें और अनुवाद करें"
+
+#: templates/index.html:42
+msgid "Master American Sign Language with our interactive platform powered by AI technology"
+msgstr "हमारे AI-संचालित इंटरएक्टिव प्लेटफ़ॉर्म के साथ अमेरिकन साइन लैंग्वेज में दक्षता प्राप्त करें"
+
+#: templates/index.html:45
+msgid "Start Learning"
+msgstr "सीखना शुरू करें"
+
+#: templates/index.html:51
+msgid "Interactive Learning"
+msgstr "इंटरएक्टिव लर्निंग"
+
+#: templates/index.html:55
+msgid "Real-time Translation"
+msgstr "रीयल टाइम अनुवाद"
+
+#: templates/index.html:59
+msgid "Gamified Progress"
+msgstr "गेमीफाइड प्रगति"
+
+#: templates/index.html:66
+msgid "How It Works"
+msgstr "यह कैसे काम करता है"
+
+#: templates/index.html:73
+msgid "Start with basic ASL alphabet, numbers, and common words through interactive lessons"
+msgstr "इंटरएक्टिव पाठों के माध्यम से बेसिक ASL वर्णमाला, संख्याएँ और सामान्य शब्दों से शुरुआत करें"
+
+#: templates/index.html:80
+msgid "Test your skills with our AI-powered practice sessions and get instant feedback"
+msgstr "हमारे AI-संचालित अभ्यास सत्रों के साथ अपने कौशल की जाँच करें और तुरंत प्रतिक्रिया प्राप्त करें"
+
+#: templates/index.html:87
+msgid "Use your webcam to translate ASL gestures to English text and speech in real-time"
+msgstr "रीयल-टाइम में ASL इशारों को अंग्रेजी टेक्स्ट और स्पीच में अनुवाद करने के लिए अपने वेबकैम का उपयोग करें"
+
+#: templates/learn.html:6 templates/learn.html:43
+msgid "Learn ASL"
+msgstr "ASL सीखें"
+
+#: templates/learn.html:44
+msgid "Master American Sign Language step by step"
+msgstr "स्टेप-बाय-स्टेप अमेरिकन साइन लैंग्वेज में दक्षता प्राप्त करें"
+
+#: templates/learn.html:48
+msgid "Alphabet"
+msgstr "वर्णमाला"
+
+#: templates/learn.html:49
+msgid "Numbers"
+msgstr "संख्याएँ"
+
+#: templates/learn.html:73
+msgid "ASL Letter"
+msgstr "ASL अक्षर"
+
+#: templates/learn.html:76
+msgid "Letter"
+msgstr "अक्षर"
+
+#: templates/learn.html:82 templates/learn.html:111 templates/learn.html:218
+msgid "Completed"
+msgstr "पूर्ण"
+
+#: templates/learn.html:82 templates/learn.html:111
+msgid "Start"
+msgstr "शुरू करें"
+
+#: templates/learn.html:102
+msgid "Numbers 1 to 10"
+msgstr "संख्या 1 से 10"
+
+#: templates/learn.html:105
+msgid "Numbers 1-10"
+msgstr "संख्या 1-10"
+
+#: templates/learn.html:186
+msgid "Complete the previous lesson to unlock this one."
+msgstr "इस पाठ को अनलॉक करने के लिए पिछले पाठ को पूरा करें।"
+
+#: templates/practice.html:6
+msgid "Practice ASL"
+msgstr "ASL अभ्यास करें"
+
+#: templates/practice.html:6 templates/translate.html:6
+msgid "ASL Smart Learning Platform"
+msgstr "ASL स्मार्ट लर्निंग प्लेटफ़ॉर्म"
+
+#: templates/practice.html:39
+msgid "Practice Mode"
+msgstr "अभ्यास मोड"
+
+#: templates/practice.html:40
+msgid "Test your ASL skills with interactive quizzes"
+msgstr "इंटरएक्टिव क्विज़ के साथ अपने ASL कौशल की जाँच करें"
+
+#: templates/practice.html:44
+msgid "Score"
+msgstr "स्कोर"
+
+#: templates/practice.html:48
+msgid "Streak"
+msgstr "स्ट्रीक"
+
+#: templates/practice.html:52
+msgid "Left"
+msgstr "बचा हुआ"
+
+#: templates/practice.html:61
+msgid "Sign the letter/number:"
+msgstr "अक्षर/संख्या दिखाएँ:"
+
+#: templates/practice.html:72
+msgid "Position your hand in view"
+msgstr "अपने हाथ को दृश्य में रखें"
+
+#: templates/practice.html:77 templates/practice.html:203
+#: templates/translate.html:47
+msgid "Start Camera"
+msgstr "कैमरा चालू करें"
+
+#: templates/practice.html:80
+msgid "Skip"
+msgstr "छोड़ें"
+
+#: templates/practice.html:86
+msgid "Accuracy:"
+msgstr "सटीकता:"
+
+#: templates/practice.html:97 templates/practice.html:246
+msgid "Correct!"
+msgstr "सही!"
+
+#: templates/practice.html:100 templates/practice.html:249
+msgid "points"
+msgstr "अंक"
+
+#: templates/practice.html:103
+msgid "Next Question"
+msgstr "अगला प्रश्न"
+
+#: templates/practice.html:111
+msgid "Hint"
+msgstr "संकेत"
+
+#: templates/practice.html:112
+msgid "Make the correct hand shape for the target letter/number"
+msgstr "लक्ष्य अक्षर/संख्या के लिए सही हाथ का आकार बनाएं"
+
+#: templates/practice.html:116
+msgid "Recent Attempts"
+msgstr "हाल के प्रयास"
+
+#: templates/practice.html:123
+msgid "Practice Modes"
+msgstr "अभ्यास मोड्स"
+
+#: templates/practice.html:127
+msgid "Alphabet Quiz"
+msgstr "अक्षर क्विज़"
+
+#: templates/practice.html:128
+msgid "Current Mode"
+msgstr "वर्तमान मोड"
+
+#: templates/practice.html:132
+msgid "Numbers Quiz"
+msgstr "संख्या क्विज़"
+
+#: templates/practice.html:133
+msgid "Switch Mode"
+msgstr "मोड बदलें"
+
+#: templates/practice.html:199
+msgid "Turn Off Camera"
+msgstr "कैमरा बंद करें"
+
+#: templates/practice.html:246
+msgid "Incorrect!"
+msgstr "गलत!"
+
+#: templates/practice.html:247
+msgid "You signed"
+msgstr "आपने साइन किया"
+
+#: templates/practice.html:247
+msgid "correctly."
+msgstr "सही रूप से।"
+
+#: templates/practice.html:248
+msgid "You signed incorrectly. Expected:"
+msgstr "आपने गलत साइन किया। अपेक्षित:"
+
+#: templates/translate.html:6
+msgid "ASL Translator"
+msgstr "ASL अनुवादक"
+
+#: templates/translate.html:38
+msgid "Real-Time ASL Translator"
+msgstr "रीयल टाइम ASL अनुवादक"
+
+#: templates/translate.html:39
+msgid "Sign in front of your camera and see the translation instantly"
+msgstr "अपने कैमरे के सामने साइन करें और तुरंत अनुवाद देखें"
+
+#: templates/translate.html:44
+msgid "Camera Feed"
+msgstr "कैमरा फ़ीड"
+
+#: templates/translate.html:50
+msgid "Stop Camera"
+msgstr "कैमरा बंद करें"
+
+#: templates/translate.html:64
+msgid "Translation"
+msgstr "अनुवाद"
+
+#: templates/translate.html:66
+msgid "Clear"
+msgstr "साफ करें"
+
+#: templates/translate.html:71 templates/translate.html:155
+#: templates/translate.html:182
+msgid "Start signing to see translation here..."
+msgstr "अनुवाद देखने के लिए यहाँ साइन करना शुरू करें..."
+
+#: templates/translate.html:75 templates/translate.html:167
+msgid "Voice On"
+msgstr "वॉइस चालू"
+
+#: templates/translate.html:168
+msgid "Voice Off"
+msgstr "वॉइस बंद"
+
+#: templates/profile.html:6
+msgid "Profile Page"
+msgstr "प्रोफ़ाइल पृष्ठ"
+
+#: templates/profile.html:10
+msgid "Welcome, %(username)s!"
+msgstr "स्वागत है, %(username)s!"
+
+#: templates/profile.html:15
+msgid "Username"
+msgstr "यूज़रनेम"
+
+#: templates/profile.html:16
+msgid "Email"
+msgstr "ईमेल"
+
+#: templates/profile.html:20
+msgid "Edit Profile"
+msgstr "प्रोफ़ाइल संपादित करें"
+
+#: templates/profile.html:24
+msgid "Change Password"
+msgstr "पासवर्ड बदलें"
+
+#: templates/profile.html:28
+msgid "Logout"
+msgstr "लॉग आउट"
+
+#: templates/profile.html:32
+msgid "Save Changes"
+msgstr "परिवर्तन सहेजें"
+
+#: templates/profile.html:36
+msgid "Cancel"
+msgstr "रद्द करें"
+
+#: templates/profile.html:40
+msgid "Profile Picture"
+msgstr "प्रोफ़ाइल चित्र"
+
+#: templates/profile.html:44
+msgid "Upload New Picture"
+msgstr "नया चित्र अपलोड करें"
+
+#: templates/profile.html:48
+msgid "Remove Picture"
+msgstr "चित्र हटाएँ"
+#: templates/profile.html:50
+msgid "Account Settings"
+msgstr "खाता सेटिंग्स"
+
+#: templates/profile.html:51
+msgid "Full Name"
+msgstr "पूरा नाम"
+
+#: templates/profile.html:52
+msgid "Language Preference"
+msgstr "भाषा प्राथमिकता"
+
+#: templates/profile.html:53
+msgid "Danger Zone"
+msgstr "जोखिम क्षेत्र"
+
+#: templates/profile.html:54
+msgid "Delete your account permanently. This action cannot be undone."
+msgstr "अपना खाता स्थायी रूप से हटाएँ। इस क्रिया को पूर्ववत नहीं किया जा सकता।"
+
+#: templates/profile.html:55
+msgid "delete account"
+msgstr "खाता हटाएँ"
+

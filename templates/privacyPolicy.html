@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="{{ current_user.language_preference or 'en' }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{{ _('Privacy Policy') }} - ASL Smart Learning Platform</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<style>
+    /* PRIVACY POLICY PAGE */
+.policy-container {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+.policy-container h1 {
+  text-align: center;
+  font-size: 2rem;
+  color: #2c3e50;
+  margin-bottom: 30px;
+}
+
+.policy-section {
+  background: #fff;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.policy-section h3 {
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.policy-section p {
+  color: #555;
+}
+
+</style>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+      <div class="nav-container">
+          <div class="nav-logo">
+              <i class="fas fa-hands"></i>
+              <span>{{ _('ASL Smart Learning') }}</span>
+          </div>
+          <ul class="nav-menu">
+              <li><a href="/" class="tab-button">{{ _('Home') }}</a></li>
+              <li><a href="/learn" class="tab-button">{{ _('Learn') }}</a></li>
+              <li><a href="/practice" class="tab-button">{{ _('Practice') }}</a></li>
+              <li><a href="/translate" class="tab-button">{{ _('Translate') }}</a></li>
+              <li><a href="/dashboard" class="tab-button">{{ _('Dashboard') }}</a></li>
+              <li><a href="/profile" class="tab-button">{{ _('Profile') }}</a></li>
+
+          </ul>
+          <div class="nav-controls">
+              <button class="theme-toggle" id="themeToggle">
+                  <i class="fas fa-moon"></i>
+              </button>
+              <div class="hamburger" id="hamburger">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+              </div>
+          </div>
+      </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="policy-container">
+    <h1>{{ _('Privacy Policy') }}</h1>
+
+    <section class="policy-section">
+      <h3>1. {{ _('Data Collection') }}</h3>
+      <p>{{ _('We do not store any video, audio, or subtitle data from your ASL sessions. All processing occurs in real-time within your browser or during the active session only.') }}</p>
+    </section>
+
+    <section class="policy-section">
+      <h3>2. {{ _('Use of Information') }}</h3>
+      <p>{{ _('The system uses your webcam input solely to detect and translate ASL signs during the session. No personal information is collected or shared.') }}</p>
+    </section>
+
+    <section class="policy-section">
+      <h3>3. {{ _('Third-Party Services') }}</h3>
+      <p>{{ _('We do not integrate third-party analytics, ad trackers, or data-sharing APIs in our detection pipeline. However, we may use secure authentication for user login purposes.') }}</p>
+    </section>
+
+    <section class="policy-section">
+      <h3>4. {{ _('User Accounts') }}</h3>
+      <p>{{ _('User login data is encrypted and securely stored. We only use login information to manage access and do not sell or share user data.') }}</p>
+    </section>
+
+    <section class="policy-section">
+      <h3>5. {{ _('Changes to Policy') }}</h3>
+      <p>{{ _('This Privacy Policy may be updated to reflect changes in legal, security, or feature implementations. You will be notified via the platform for significant updates.') }}</p>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+      <div class="footer-content">
+          <div class="footer-section">
+              <h4>{{ _('About') }}</h4>
+              <ul>
+                  <li><a href="/about">{{ _('About Us') }}</a></li>
+                  <li><a href="/contact">{{ _('Contact') }}</a></li>
+                  <li><a href="/accessibility">{{ _('Accessibility') }}</a></li>
+              </ul>
+          </div>
+          <div class="footer-section">
+              <h4>{{ _('Legal') }}</h4>
+              <ul>
+                  <li><a href="/privacy" class="active">{{ _('Privacy Policy') }}</a></li>
+                  <li><a href="/terms">{{ _('Terms of Service') }}</a></li>
+              </ul>
+          </div>
+          <div class="footer-section">
+              <h4>{{ _('Connect') }}</h4>
+              <div class="social-links">
+                  <a href="#"><i class="fab fa-facebook"></i></a>
+                  <a href="#"><i class="fab fa-twitter"></i></a>
+                  <a href="#"><i class="fab fa-instagram"></i></a>
+              </div>
+          </div>
+      </div>
+      <div class="footer-bottom">
+          <p>&copy; 2025 {{ _('ASL Smart Learning Platform. All rights reserved.') }}</p>
+      </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

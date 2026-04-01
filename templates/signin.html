@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - ASL Smart Learning</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth-rich.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape1"></div>
+        <div class="shape shape2"></div>
+        <div class="shape shape3"></div>
+    </div>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2 class="auth-title">Welcome Back!</h2>
+            <p class="auth-subtitle">Sign in to continue your ASL journey</p>
+            {% if error %}
+            <p style="color: red" class="auth-error">{{ error }}</p>
+            {% endif %}
+            <form action="/signin" method="POST" class="auth-form">
+                <div class="input-group">
+                    <input type="email" name="email" id="email" placeholder="Email" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" name="password" id="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="auth-btn">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </button>
+            </form>
+            <p class="auth-footer">
+                Don't have an account? <a href="/signup">Sign Up</a>
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>

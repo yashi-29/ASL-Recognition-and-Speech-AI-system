@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="{{ current_user.language_preference or 'en' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ _('About Us') }} - ASL Smart Learning Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<style>
+    /* About page styles */
+.about-section {
+  padding: 60px 20px;
+  background: #ecf0f1;
+  text-align: center;
+}
+
+.about-section h1 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+.about-section p {
+  max-width: 800px;
+  margin: 0 auto 40px auto;
+  color: #555;
+}
+
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.about-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.about-card i {
+  font-size: 2rem;
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.about-card h3 {
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+
+.about-card p {
+  color: #555;
+}
+
+</style>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-hands"></i>
+                <span>{{ _('ASL Smart Learning') }}</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/" class="tab-button">{{ _('Home') }}</a></li>
+                <li><a href="/learn" class="tab-button">{{ _('Learn') }}</a></li>
+                <li><a href="/practice" class="tab-button">{{ _('Practice') }}</a></li>
+                <li><a href="/translate" class="tab-button">{{ _('Translate') }}</a></li>
+                <li><a href="/dashboard" class="tab-button">{{ _('Dashboard') }}</a></li>
+                <li><a href="/profile" class="tab-button">{{ _('Profile') }}</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Section -->
+    <main>
+        <section class="about-section">
+            <div class="container">
+                <h1>{{ _('About ASL Smart Learning Platform') }}</h1>
+                <p>
+                    {{ _('ASL Smart Learning Platform is an AI-powered application designed to help users learn, practice, and translate American Sign Language in real time. Our mission is to make ASL learning accessible, interactive, and engaging for everyone.') }}
+                </p>
+
+                <div class="about-cards">
+                    <div class="about-card">
+                        <i class="fas fa-bullseye"></i>
+                        <h3>{{ _('Our Mission') }}</h3>
+                        <p>{{ _('We aim to bridge communication gaps by empowering users with effective tools for ASL learning and translation.') }}</p>
+                    </div>
+                    <div class="about-card">
+                        <i class="fas fa-users"></i>
+                        <h3>{{ _('Our Team') }}</h3>
+                        <p>{{ _('We are a dedicated team of developers, designers, and educators passionate about accessibility and inclusion.') }}</p>
+                    </div>
+                    <div class="about-card">
+                        <i class="fas fa-lightbulb"></i>
+                        <h3>{{ _('Innovation') }}</h3>
+                        <p>{{ _('We integrate AI and real-time video processing to deliver cutting-edge learning experiences.') }}</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>{{ _('About') }}</h4>
+                <ul>
+                    <li><a href="/about" class="active">{{ _('About Us') }}</a></li>
+                    <li><a href="/contact">{{ _('Contact') }}</a></li>
+                    <li><a href="/accessibility">{{ _('Accessibility') }}</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>{{ _('Legal') }}</h4>
+                <ul>
+                    <li><a href="/privacy">{{ _('Privacy Policy') }}</a></li>
+                    <li><a href="/terms">{{ _('Terms of Service') }}</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>{{ _('Connect') }}</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 {{ _('ASL Smart Learning Platform. All rights reserved.') }}</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

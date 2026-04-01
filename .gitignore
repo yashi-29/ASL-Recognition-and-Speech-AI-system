@@ -1,0 +1,19 @@
+# Virtual env
+venv/
+main/
+
+# Python
+__pycache__/
+*.pyc
+
+# IDE
+.idea/
+
+# OS
+.DS_Store
+
+# Secrets
+.env
+
+# Temp
+*.mp3

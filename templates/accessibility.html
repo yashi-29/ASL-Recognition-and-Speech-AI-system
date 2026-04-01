@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="{{ current_user.language_preference or 'en' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ _('Accessibility') }} - ASL Smart Learning Platform</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<style>
+/* ACCESSIBILITY PAGE */
+.access-container {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+.access-container h1 {
+  text-align: center;
+  font-size: 2rem;
+  color: #2c3e50;
+  margin-bottom: 30px;
+}
+
+.access-section {
+  background: #fff;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.access-section h3 {
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.access-section p {
+  color: #555;
+  line-height: 1.6;
+}
+
+.access-container {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+.access-container h1 {
+  text-align: center;
+  font-size: 2rem;
+  color: #2c3e50;
+  margin-bottom: 30px;
+}
+
+.access-section {
+  background: #fff;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.access-section h3 {
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.access-section p {
+  color: #555;
+  line-height: 1.6;
+}
+
+</style>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <i class="fas fa-hands"></i>
+        <span>{{ _('ASL Smart Learning') }}</span>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="/" class="tab-button">{{ _('Home') }}</a></li>
+        <li><a href="/learn" class="tab-button">{{ _('Learn') }}</a></li>
+        <li><a href="/practice" class="tab-button">{{ _('Practice') }}</a></li>
+        <li><a href="/translate" class="tab-button">{{ _('Translate') }}</a></li>
+        <li><a href="/dashboard" class="tab-button">{{ _('Dashboard') }}</a></li>
+        <li><a href="/profile" class="tab-button">{{ _('Profile') }}</a></li>
+      </ul>
+      <div class="nav-controls">
+        <button class="theme-toggle" id="themeToggle">
+          <i class="fas fa-moon"></i>
+        </button>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="access-container">
+    <h1>{{ _('Accessibility') }}</h1>
+
+    <section class="access-section">
+      <h3>{{ _('Keyboard Navigation') }}</h3>
+      <p>{{ _('All interactive elements on this platform can be accessed using keyboard shortcuts, ensuring that users with mobility impairments can navigate easily.') }}</p>
+    </section>
+
+    <section class="access-section">
+      <h3>{{ _('Screen Reader Support') }}</h3>
+      <p>{{ _('The website is fully compatible with screen readers. Proper ARIA labels and semantic HTML are used to provide meaningful information to assistive technologies.') }}</p>
+    </section>
+
+    <section class="access-section">
+      <h3>{{ _('Color Contrast & Text Size') }}</h3>
+      <p>{{ _('High contrast color schemes and resizable text ensure readability for users with visual impairments.') }}</p>
+    </section>
+
+    <section class="access-section">
+      <h3>{{ _('Captions & Subtitles') }}</h3>
+      <p>{{ _('All video content on the platform includes captions or subtitles to assist users who are deaf or hard of hearing.') }}</p>
+    </section>
+
+    <section class="access-section">
+      <h3>{{ _('Customizable Interface') }}</h3>
+      <p>{{ _('Users can switch to dark mode, increase font sizes, and adjust other interface settings to suit their accessibility needs.') }}</p>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>{{ _('About') }}</h4>
+        <ul>
+          <li><a href="/about">{{ _('About Us') }}</a></li>
+          <li><a href="/contact">{{ _('Contact') }}</a></li>
+          <li><a href="/accessibility" class="active">{{ _('Accessibility') }}</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>{{ _('Legal') }}</h4>
+        <ul>
+          <li><a href="/privacy">{{ _('Privacy Policy') }}</a></li>
+          <li><a href="/terms">{{ _('Terms of Service') }}</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>{{ _('Connect') }}</h4>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 {{ _('ASL Smart Learning Platform. All rights reserved.') }}</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
